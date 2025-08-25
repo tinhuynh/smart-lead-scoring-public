@@ -1,4 +1,4 @@
-**This README provides an overview, screenshots, design documentation, and source code folder structure. Please contact me if you are interested in full technical solution and source code. Thank you.**
+**This README provides an overview, screenshots, and design documentation. Please contact me if you are interested in full technical solution and source code. Thank you.**
 
 # Smart Lead Scoring
 
