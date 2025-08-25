@@ -1,0 +1,17 @@
+# Node / CLI folders (if you use Power Platform CLI locally)
+.powerplatform
+node_modules/
+
+# Visual Studio files (if you have any)
+*.suo
+*.user
+
+# Power BI Desktop temp/cache
+*.pbix.cache
+*.pbit.cache
+
+# Environment config local secrets
+*.env
+
+# VS Code workspace settings (optional)
+.vscode/
