@@ -27,7 +27,7 @@ The Smart Lead Scoring app reduces manual qualification effort by ~30–40%, imp
 - **Approval Workflow**: Manager approval required for Leads that pass the score threshold.  
 - **Lead Enrichment**: On-demand retrieval of weather data for the Lead’s location via Azure Function + external API.  
 - **Qualification & Disqualification**: Guided qualification process for Leads above the score threshold (manual Disqualify action remains available).  
-- **Governance & ALM**: Environment variables for score threshold, Azure Function Base URL and Host; Solution Checker validation; Power Platform Pipelines deployment from DEV → TEST.  
+- **Governance & ALM**: Environment variables for score threshold, Azure Function Base URL and Host; Solution Checker validation; Power Platform Pipelines deployment from DEV to TEST.  
 - **Security**: Hierarchy Security (Manager model) applied for managers to view and manage their sales reps’ Leads.  
 
 ---
@@ -38,7 +38,7 @@ The Smart Lead Scoring app reduces manual qualification effort by ~30–40%, imp
 - **Dataverse Formula Column** for real-time Lead score calculation.  
 - **Approval Status field** on Lead record to capture manager sign-off outcome.  
 - **Power Automate Flows** for qualification, enrichment, approvals, notifications, and reminders.  
-- **Azure Function (HTTP)** that calls the **OpenWeatherMap API** to return temperature and weather description based on Lead’s postal code and country.  
+- **Azure Function (HTTP)** that calls the **Weather API** to return temperature and weather description based on Lead’s postal code and country.  
 - **Opportunity, Quote, and Product tables** extended for downstream sales processes.  
 - **Error Logging Table** for capturing integration or flow failures (Record ID, Source Flow, Error Message, Timestamp).
 - **Environment Variables** for configurable thresholds and API endpoints.  
@@ -65,7 +65,7 @@ The following Power Automate flows support the Smart Lead Scoring process:
 - Azure Function (HTTP) integration from Power Automate for weather data enrichment.  
 - Environment variables for score threshold, Azure Function base URL, and host.  
 - Error logging to a custom Dataverse table (integrated within flows).  
-- Solution Checker run with no critical issues; managed solution / Power Platform Pipelines deployment from DEV → TEST.  
+- Solution Checker run with no critical issues, used Power Platform Pipelines for solution deployment across environments.  
 - Data Loss Prevention (DLP) policies to restrict unauthorised connectors in flows.  
 - Role-based and hierarchy security (Manager model) to control row-level Lead, Opportunity, Quote's visibility.  
 
@@ -77,7 +77,7 @@ The following Power Automate flows support the Smart Lead Scoring process:
 - **Microsoft Dataverse** – Core data platform  
 - **Dynamics 365 Sales** – Lead management foundation  
 - **Azure Functions (HTTP)** – Enrichment service (fetches weather data by postal code and country)  
-- **OpenWeatherMap API** – External provider of temperature and weather description  
+- **Weather API** – External provider of temperature and weather description  
 
 ---
 
@@ -103,7 +103,7 @@ The solution follows a layered architecture:
 
 Refer to `/docs` for diagrams:  
 
-- `c4-architecture-sls.png` – C4 Container Diagram (Architecture)  
+- `c4-architecture-sls-public.png` – C4 Container Diagram (Architecture)  
 - `dfd-sls-refresh-weather.png` – Data Flow Diagram: Refresh Lead Weather  
 - `dfd-sls-lead-approval.png` – Data Flow Diagram: Manager Approval, Lead Qualification & Outcome Notification  
 
@@ -114,5 +114,6 @@ Refer to `/docs` for diagrams:
 - Designed the scoring model, thresholds, and approval criteria.  
 - Implemented Lead customisation, Business Process Flow, Power Automate flows, and Azure Function + API integration.  
 - Added environment-based configuration, enforced Data Loss Prevention Policies (DLP), and validated solution via Solution Checker.  
-- Built error logging and diagnostics for critical flows.  
+- Built error logging with handling and diagnostics for critical flows. 
+- Deployed solutions across DEV and TEST environments using Power Platform Pipelines. 
 - Produced supporting diagrams and documentation for maintainability and handover.  
