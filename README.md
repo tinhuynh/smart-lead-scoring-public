@@ -2,7 +2,7 @@
 
 # Smart Lead Scoring
 
-A Dynamics 365 Sales extension that automates lead scoring, enrichment, and manager approvals to streamline the qualification process. The solution demonstrates Power Platform integration, Dataverse automation, external API enrichment, and governance features such as environment variables, Solution Checker, and DLP policies.
+A Dynamics 365 Sales extension that automates lead scoring, enrichment, and manager approvals to streamline the qualification process. The solution demonstrates Power Platform integration, Dataverse automation, external API enrichment, and governance features such as environment variables, Solution Checker, and Data Loss Prevention (DLP) policies.
 
 ---
 
@@ -113,7 +113,7 @@ Refer to `/docs` for diagrams:
 
 - Designed the scoring model, thresholds, and approval criteria.  
 - Implemented Lead customisation, Business Process Flow, Power Automate flows, and Azure Function + API integration.  
-- Added environment-based configuration, enforced Data Loss Prevention Policies (DLP), and validated solution via Solution Checker.  
+- Added environment-based configuration, enforced DLP policies, and validated solution via Solution Checker.  
 - Built error logging with handling and diagnostics for critical flows. 
 - Deployed solutions across DEV and TEST environments using Power Platform Pipelines. 
 - Produced supporting diagrams and documentation for maintainability and handover.  
